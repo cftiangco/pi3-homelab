@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+    networks:
+      homelab-net:
+        ipv4_address: 192.168.100.6
+    ports:
+      - "8086:80"
+    volumes:
+      - /home/cftiangco/docker-data/filebrowser:/srv
+      - /home/cftiangco/docker-data/filebrowser:/database
+      - /home/cftiangco/docker-data/filebrowser:/config
+    environment:
+      PUID: 1000
+      PGID: 1000
+      FB_BASEURL: ""
+      FB_AUTH_METHOD: "password"
+networks:
+  homelab-net:
+    external: true
+

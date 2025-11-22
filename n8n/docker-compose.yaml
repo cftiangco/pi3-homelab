@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=genericdb
+      - DB_POSTGRESDB_USER=root
+      - DB_POSTGRESDB_PASSWORD=admin
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=cftiangco
+      - N8N_BASIC_AUTH_PASSWORD=p@ssw0rd
+      - N8N_SECURE_COOKIE=false
+      - GENERIC_TIMEZONE=Asia/Manila
+    volumes:
+      - /home/cftiangco/docker-data/n8n:/home/node/.n8n
+    networks:
+      - homelab-net
+
+networks:
+  homelab-net:
+    external: true

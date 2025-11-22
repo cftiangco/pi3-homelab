@@ -1,0 +1,15 @@
+services:
+  mitmproxy:
+    image: mitmproxy/mitmproxy:10.0.0
+    container_name: mitmproxy
+    restart: unless-stopped
+    entrypoint: ["mitmweb", "--mode", "wireguard"]
+    volumes:
+      - ./mitmproxy:/home/mitmproxy
+    networks:
+      homelab-net:
+        ipv4_address: 192.168.100.7
+networks:
+  homelab-net:
+    external: true
+

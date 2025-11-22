@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=genericdb
+    volumes:
+      - /home/cftiangco/docker-data/postgre:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - homelab-net
+
+networks:
+  homelab-net:
+    external: true
